@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Sorry... ❤️</title>
+    <style>
+        /* Base Setup & Aesthetic Background */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background: #0d0114; 
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Ambient glowing hearts in background */
+        .bg-glow {
+            position: absolute;
+            width: 140%;
+            height: 140%;
+            background: radial-gradient(circle, rgba(123,44,115,0.3) 0%, rgba(13,1,20,1) 70%);
+            z-index: 1;
+        }
+
+        /* PHONE CONTAINER */
+        .phone-frame {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            max-width: 412px;
+            max-height: 892px; 
+            background: linear-gradient(180deg, #51134b 0%, #1f0426 100%);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            z-index: 5;
+        }
+
+        /* Subtle floating overlay hearts inside the phone */
+        .inner-heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.15);
+            font-size: 30px;
+            pointer-events: none;
+            animation: drift 10s linear infinite;
+            bottom: -50px;
+        }
+
+        @keyframes drift {
+            0% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0.8; }
+            100% { transform: translateY(-950px) scale(1.6) rotate(360deg); opacity: 0; }
+        }
+
+        /* Dynamic Step/Screen Wrapper */
+        .screen-content {
+            flex: 1;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .step {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            animation: slideIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .step.active {
+            display: flex;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(40px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Glassmorphism Dynamic Bubble Box */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 35px;
+            padding: 24px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2), inset 0 2px 4px rgba(255,255,255,0.5);
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        /* Text Custom Chat Style */
+        .chat-bubble {
+            background: #e61c72;
+            color: #fff;
+            padding: 14px 20px;
+            border-radius: 22px 22px 4px 22px;
+            font-size: 15px;
+            max-width: 85%;
+            align-self: flex-end;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(230,28,114,0.3);
+            line-height: 1.4;
+        }
+
+        /* Media Container styling for Images/Videos */
+        .media-box {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 15px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .media-box img, .media-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Fixed: Perfectly crops and scales images into the frames */
+        }
+
+        h2 {
+            color: #3b1633;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        p.desc {
+            color: #614658;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        /* MULTI-CHOICE INTERACTIVE CARDS */
+        .interactive-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .reveal-card {
+            background: linear-gradient(90deg, #ffd3e1 0%, #fff0f5 100%);
+            border: 2px solid #ffb7ce;
+            border-radius: 20px;
+            padding: 18px;
+            color: #703348;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .reveal-card.revealed {
+            background: white;
+            border-color: #e61c72;
+            color: #e61c72;
+            transform: scale(0.98);
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Action Buttons */
+        .action-btn {
+            background: #e61c72;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 20px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(230,28,114,0.4);
+            transition: all 0.2s ease;
+        }
+
+        .action-btn:active {
+            transform: scale(0.97);
+        }
+
+        .heart-icon {
+            font-size: 18px;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="phone-frame" id="phoneContainer">
+        <div class="screen-content">
+
+            <div id="step1" class="step active">
+                <div class="chat-bubble">Dear Utsav murti 👾🪬,</div>
+            <div class="chat-bubble">I know messed up and I am really sorry 🥺</div>
+                <div class="glass-panel">
+                    
+                    <div class="media-box">
+                        <img src="sob.jpg" alt="Intro media">
+                    </div>
+
+                    <h2>Hey Cutiepie</h2>
+                    <p class="desc">Can we talk for a brief moment? I have a few small things to share with you.</p>
+                    <button class="action-btn" onclick="nextStep(2)">Tap to Continue ❤️</button>
+                </div>
+            </div>
+
+            <div id="step2" class="step">
+                <div class="glass-panel">
+                    
+                    <div class="media-box" style="width: 100px; height: 100px; margin-bottom: 10px;">
+                        <img src="ner.jpg" alt="Sad media">
+                    </div>
+
+                    <h2 style="margin-bottom: 5px; font-size: 20px;">Things I want to say...</h2>
+                    <p class="desc" style="font-size: 13px; margin-bottom: 15px;">Tap each heart container below</p>
+                    
+                    <div class="interactive-list">
+                        <div class="reveal-card" onclick="revealMessage(this, 'I know I hurt you, and I feel absolutely terrible about it. 🥺')">
+                            <span class="heart-icon">💖</span> Tap first box
+                        </div>
+                        <div class="reveal-card" onclick="revealMessage(this, 'I promise to listen more closely and avoid making this mistake again. 🩹')">
+                            <span class="heart-icon">💖</span> Tap second box
+                        </div>
+                        <div class="reveal-card" onclick="revealMessage(this, 'Please forgive your favorite idiot... you mean the whole world to me! 🌍❤️')">
+                            <span class="heart-icon">💖</span> Tap third box
+                        </div>
+                    </div>
+
+                    <button class="action-btn" id="nextButtonStep2" style="opacity: 0.4; pointer-events: none;" onclick="nextStep(3)">See Final Message ➔</button>
+                </div>
+            </div>
+
+            <div id="step3" class="step">
+                <div class="glass-panel" style="max-height: 80vh; overflow-y: auto;">
+                    
+                   <div class="media-box" style="width: 110px; height: 110px;">
+                        <video src="sry.mp4" autoplay loop muted playsinline></video>
+                    </div>
+
+                    <h2 style="font-size: 22px; color: #e61c72;">From my heart Utsav murti 🥹...</h2>
+                    <p class="desc" style="font-size: 14px; text-align: left; background: #fffcfd; padding: 15px; border-radius: 15px; border: 1px solid #fce3ec; color: #523c4a; margin-bottom: 15px;">
+                        <strong>I'm Truly Sorry</strong><br><br>
+                        For hurting your feelings. I never want to be the reason behind your sadness or silence. You matter to me more than I know how to express. <br><br>Thank you for staying, for your patience, and for just being you. I hope you can accept my silly apology. Please smile again? 💕
+                    </p>
+                    <button class="action-btn" onclick="finishApology()">Accept & Forgive 🥰</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let revealedCount = 0;
+
+        function nextStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+            document.getElementById('step' + stepNumber).classList.add('active');
+        }
+
+        function revealMessage(element, customText) {
+            if (!element.classList.contains('revealed')) {
+                element.classList.add('revealed');
+                element.innerHTML = customText;
+                revealedCount++;
+                
+                if (revealedCount === 3) {
+                    const btn = document.getElementById('nextButtonStep2');
+                    btn.style.opacity = "1";
+                    btn.style.pointerEvents = "auto";
+                }
+            }
+        }
+
+        function finishApology() {
+            alert("Yay! Best day ever! Thank you for forgiving me! ❤️✨");
+        }
+
+        function buildScreenHearts() {
+            const frame = document.getElementById('phoneContainer');
+            const icons = ['❤️', '💖', '💕', '✨'];
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('inner-heart');
+                heart.innerText = icons[Math.floor(Math.random() * icons.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.fontSize = Math.random() * 12 + 14 + 'px';
+                heart.style.animationDuration = Math.random() * 4 + 5 + 's';
+                frame.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 9000);
+            }, 600);
+        }
+
+        buildScreenHearts();
+    </script>
+</body>
+</html>
